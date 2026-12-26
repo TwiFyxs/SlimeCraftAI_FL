@@ -1,1 +1,4 @@
-*.jar
+# Build artifacts (release jars are tracked under release/)
+!release/*.jar
+*.class
+target/
