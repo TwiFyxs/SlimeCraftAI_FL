@@ -215,9 +215,9 @@ public class GameManager {
         Player p = sp.getPlayer();
         double size = sp.getSizeFactor();
 
-        setAttribute(p, Attribute.GENERIC_SCALE, clamp(size, 0.6, 4.0));
-        setAttribute(p, Attribute.PLAYER_ATTACK_RANGE, clamp(3.0 + (size - 1.0) * 2.5, 3.0, 9.0));
-        setAttribute(p, Attribute.GENERIC_MOVEMENT_SPEED,
+        setAttribute(p, Attribute.SCALE, clamp(size, 0.6, 4.0));
+        setAttribute(p, Attribute.ENTITY_INTERACTION_RANGE, clamp(3.0 + (size - 1.0) * 2.5, 3.0, 9.0));
+        setAttribute(p, Attribute.MOVEMENT_SPEED,
                 clamp(baseSpeed() * (1.0 - (size - 1.0) * plugin.getConfig().getDouble("player.speed-per-size", 0.12)),
                         baseSpeed() * 0.45, baseSpeed() * 1.2));
         updateMaxHealth(p, sp);
@@ -241,14 +241,14 @@ public class GameManager {
     }
 
     private void resetStats(Player p) {
-        setAttribute(p, Attribute.GENERIC_SCALE, 1.0);
-        setAttribute(p, Attribute.GENERIC_ATTACK_RANGE, 3.0);
-        setAttribute(p, Attribute.GENERIC_MOVEMENT_SPEED, 0.1);
+        setAttribute(p, Attribute.SCALE, 1.0);
+        setAttribute(p, Attribute.ENTITY_INTERACTION_RANGE, 3.0);
+        setAttribute(p, Attribute.MOVEMENT_SPEED, 0.1);
     }
 
     /** Update max health so big slimes are tankier. */
     private void updateMaxHealth(Player p, SlimePlayer sp) {
-        AttributeInstance instance = p.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance instance = p.getAttribute(Attribute.MAX_HEALTH);
         if (instance != null) {
             double max = getMaxHealth(sp);
             try {
@@ -286,7 +286,7 @@ public class GameManager {
         eater.addKill();
         applyStats(eater);
 
-        burstParticles(victim.getPlayer().getLocation(), Particle.EXPLOSION_LARGE, 12);
+        burstParticles(victim.getPlayer().getLocation(), Particle.GUST, 12);
         burstParticles(eater.getPlayer().getLocation(), Particle.HAPPY_VILLAGER, 8);
 
         Bukkit.broadcastMessage(prefix() + "§c" + eater.getPlayer().getName()

@@ -56,7 +56,7 @@ public class GameListener implements Listener {
         sp.addMass(mass);
         sp.addPellet();
         gm.applyStats(sp);
-        gm.burstParticles(player.getLocation(), Particle.SPELL_WITCH, 3);
+        gm.burstParticles(player.getLocation(), Particle.WITCH, 3);
         // The item was already removed by consume(); cancel vanilla pickup handling.
         event.setCancelled(true);
     }
@@ -73,18 +73,15 @@ public class GameListener implements Listener {
 
         // In-game you only carry the slime block cosmetic; drop = "boost" like slither split:
         // sacrifice a little mass, get a small forward impulse.
-        ItemStack dropped = event.getItemDrop();
-        if (dropped.getType() == Material.SLIME_BLOCK) {
-            dropped.remove();
-            SlimePlayer sp = gm.getSlime(player);
-            double give = Math.min(5, sp.getMass() * 0.1);
-            sp.addMass(-give);
-            gm.applyStats(sp);
-            var vel = player.getLocation().getDirection().multiply(1.4);
-            vel.setY(Math.max(vel.getY(), 0.2));
-            player.setVelocity(vel);
-            gm.burstParticles(player.getLocation(), Particle.CLOUD, 6);
-        }
+        event.getItemDrop().remove();
+        SlimePlayer sp = gm.getSlime(player);
+        double give = Math.min(5, sp.getMass() * 0.1);
+        sp.addMass(-give);
+        gm.applyStats(sp);
+        var vel = player.getLocation().getDirection().multiply(1.4);
+        vel.setY(Math.max(vel.getY(), 0.2));
+        player.setVelocity(vel);
+        gm.burstParticles(player.getLocation(), Particle.CLOUD, 6);
     }
 
     /* ------------------------------------------------------------------ */
