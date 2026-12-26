@@ -1,0 +1,7 @@
+com/example/slimecraft/model/SlimePlayer.class
+com/example/slimecraft/game/GameManager.class
+com/example/slimecraft/listeners/GameListener.class
+com/example/slimecraft/arena/Arena.class
+com/example/slimecraft/game/PelletManager.class
+com/example/slimecraft/SlimeCraftPlugin.class
+com/example/slimecraft/commands/SlimeCommand.class

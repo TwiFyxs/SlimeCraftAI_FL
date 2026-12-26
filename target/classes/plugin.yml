@@ -1,0 +1,20 @@
+name: SlimeCraft
+version: '1.0.0'
+main: com.example.slimecraft.SlimeCraftPlugin
+api-version: '1.21'
+author: Qwen
+description: Agar.io/Slither.io style game in Minecraft - grow your cube by eating pellets and smaller players!
+
+commands:
+  slime:
+    description: SlimeCraft game management
+    usage: /slime <join|leave|start|stop|stats|top|force|help>
+    aliases: [sc, agar]
+
+permissions:
+  slimecraft.use:
+    description: Allows joining and playing SlimeCraft
+    default: true
+  slimecraft.admin:
+    description: Allows starting/stopping the game and force-growing
+    default: op

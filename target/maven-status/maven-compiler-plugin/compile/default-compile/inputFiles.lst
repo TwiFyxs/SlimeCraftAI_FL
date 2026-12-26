@@ -1,0 +1,7 @@
+/workspace/src/main/java/com/example/slimecraft/SlimeCraftPlugin.java
+/workspace/src/main/java/com/example/slimecraft/arena/Arena.java
+/workspace/src/main/java/com/example/slimecraft/commands/SlimeCommand.java
+/workspace/src/main/java/com/example/slimecraft/game/GameManager.java
+/workspace/src/main/java/com/example/slimecraft/game/PelletManager.java
+/workspace/src/main/java/com/example/slimecraft/listeners/GameListener.java
+/workspace/src/main/java/com/example/slimecraft/model/SlimePlayer.java
