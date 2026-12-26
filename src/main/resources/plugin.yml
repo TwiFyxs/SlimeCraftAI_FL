@@ -1,7 +1,8 @@
 name: SlimeCraft
 version: '${project.version}'
 main: com.example.slimecraft.SlimeCraftPlugin
-api-version: '1.21'
+api-version: '1.26.4'
+load: postworld
 author: Qwen
 description: Agar.io/Slither.io style game in Minecraft - grow your cube by eating pellets and smaller players!
 

@@ -13,7 +13,7 @@
     <description>Slither.io / Agar.io style game inside Minecraft: grow by eating pellets and smaller players.</description>
 
     <properties>
-        <maven.compiler.release>17</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -28,7 +28,7 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>1.21.4-R0.1-SNAPSHOT</version>
+            <version>26.4.1.build.91-beta</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
